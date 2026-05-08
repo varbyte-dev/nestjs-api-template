@@ -28,36 +28,39 @@ describe('JwtAuthGuard', () => {
     expect(guard).toBeDefined();
   });
 
-  it('should allow access to public routes', () => {
-    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(true);
+  describe('canActivate', () => {
+    it('should allow access to public routes', () => {
+      jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(true);
 
-    const mockContext = {
-      getHandler: jest.fn(),
-      getClass: jest.fn(),
-    } as unknown as ExecutionContext;
+      const mockContext = {
+        getHandler: jest.fn(),
+        getClass: jest.fn(),
+      } as unknown as ExecutionContext;
 
-    const result = guard.canActivate(mockContext);
+      const result = guard.canActivate(mockContext);
 
-    expect(result).toBe(true);
-    expect(reflector.getAllAndOverride).toHaveBeenCalledWith('isPublic', [
-      mockContext.getHandler(),
-      mockContext.getClass(),
-    ]);
-  });
+      expect(result).toBe(true);
+      expect(reflector.getAllAndOverride).toHaveBeenCalledWith('isPublic', [
+        mockContext.getHandler(),
+        mockContext.getClass(),
+      ]);
+    });
 
-  it('should call super.canActivate for protected routes', () => {
-    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(false);
+    it('should check parent class for protected routes', () => {
+      jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(false);
 
-    const mockContext = {
-      getHandler: jest.fn(),
-      getClass: jest.fn(),
-      switchToHttp: jest.fn().mockReturnValue({
-        getRequest: jest.fn().mockReturnValue({ headers: {} }),
-      }),
-    } as unknown as ExecutionContext;
+      const mockContext = {
+        getHandler: jest.fn(),
+        getClass: jest.fn(),
+        switchToHttp: jest.fn().mockReturnValue({
+          getRequest: jest.fn().mockReturnValue({
+            headers: {},
+          }),
+        }),
+      } as unknown as ExecutionContext;
 
-    // This will fail because no JWT token is provided, but we just want to verify
-    // that it checks the parent class behavior
-    expect(() => guard.canActivate(mockContext)).toThrow();
+      // Will throw because no JWT token is provided, but verifies parent class is called
+      expect(() => guard.canActivate(mockContext)).toThrow();
+    });
   });
 });
