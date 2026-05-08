@@ -22,6 +22,9 @@ Boilerplate de producción para construir APIs REST en NestJS. Incluye autentica
 - 🐳 **Docker** — Multi-stage build optimizado para producción
 - 🛡️ **Graceful shutdown** — Cierre limpio del servidor ante señales del SO
 - 📝 **Logging estructurado** — Con Winston para logs JSON
+- 🐶 **Husky + Commitlint** — Git hooks para convenciones de commits
+- 🎨 **Prettier + ESLint** — Formateo y linting automático
+- ✅ **Tests unitarios y e2e** — Cobertura completa
 
 ---
 

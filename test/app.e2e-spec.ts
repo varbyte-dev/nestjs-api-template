@@ -28,4 +28,14 @@ describe('AppController (e2e)', () => {
         expect(res.body.data.status).toBe('ok');
       });
   });
+
+  it('/api/v1/users/me (GET) without auth should return 401', () => {
+    return request(app.getHttpServer())
+      .get('/api/v1/users/me')
+      .expect(401)
+      .expect((res) => {
+        expect(res.body.success).toBe(false);
+        expect(res.body.error).toBeDefined();
+      });
+  });
 });
